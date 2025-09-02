@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+
+/*
+  Minimal monochrome theme (black & white) with subtle depth.
+  Purpose: reduce heavy shadows, unify panels and buttons, keep a clean, professional look.
+*/
+
+/* --- design tokens --- */
+:root {
+  /* Light theme */
+  --bg: #ffffff;
+  /* panel slightly off-white to create subtle separation from page background */
+  --bg-panel: #f6f7f9;
+  --text: #0b1220; /* near black */
+  --muted: rgba(11,18,32,0.48);
+  --border: rgba(11,18,32,0.06);
+  --glass-border: rgba(11,18,32,0.05);
+  --radius: 12px;
+  /* metallic gradient stops (light theme) */
+  --metal-1: #bfc7cc;
+  --metal-2: #ffffff;
+  --metal-3: #e6e9ec;
+  --metal-4: #9aa3a8;
+  /* sidebar accent for subtle separation in light mode */
+  --sidebar-accent: rgba(0,0,0,0.02);
+  --border-strong: rgba(11,18,32,0.08);
+}
+
+.dark {
+  /* Dark theme */
+  --bg: #0b0d0f; /* near-black */
+  --bg-panel: #0f1214;
+  --text: #eef2f6; /* near-white */
+  --muted: rgba(238,242,246,0.5);
+  --border: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.03);
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition: background-color 210ms ease, color 210ms ease;
+}
+
+/* --- panels and glass --- */
+.glass,
+.app-panel {
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(6px) saturate(110%);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+}
+
+/* subtle shadows — used sparingly for elevation */
+.soft-shadow {
+  box-shadow: 0 6px 20px rgba(2,6,23,0.08);
+}
+
+/* keep the previously heavy shadow class but softened */
+.shadow-lg { box-shadow: 0 8px 30px rgba(2,6,23,0.08); }
+
+.text-muted { color: var(--muted); }
+.chat-content-bottom-padding { padding-bottom: 140px; }
+
+/* gradient heading: subtle black -> white for brand subtlety */
+.dark {
+  /* dark-theme overrides for metallic stops */
+  --metal-1: #eef2f6;
+  --metal-2: #d9dde0;
+  --metal-3: #bfc7cc;
+  --metal-4: #9aa3a8;
+  --sidebar-accent: rgba(255,255,255,0.02);
+  --border-strong: rgba(255,255,255,0.06);
+}
+
+.gradient-text {
+  /* metallic/silver sheen using theme-aware variables */
+  background: linear-gradient(90deg, var(--metal-1) 0%, var(--metal-2) 30%, var(--metal-3) 60%, var(--metal-4) 100%);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.rounded-none { border-radius: 0 !important; }
+
+/* Sidebar panel variant: slightly stronger separation in light mode, subtle in dark */
+.sidebar-panel {
+  /* sidebar gets a subtle different band to separate from main content */
+  background: linear-gradient(180deg, var(--bg-panel), var(--sidebar-accent));
+  border-right: 1px solid var(--border-strong);
+}
+
+.dark .sidebar-panel {
+  /* darker theme: keep a soft light band to suggest depth on the right edge */
+  background: linear-gradient(180deg, var(--bg-panel), var(--sidebar-accent));
+  border-right: 1px solid var(--border-strong);
+}
+
+/* navbar & brand */
+.app-navbar {
+  background: transparent;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.125rem; color: var(--text); }
+.btn-profile { border-radius: 9999px; padding: 0.35rem; border: 1px solid var(--glass-border); background: transparent; }
+
+/* primary buttons: monochrome filled or outlined variant */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.02));
+  color: var(--text);
+  border: 1px solid var(--border);
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 120ms ease;
+}
+.btn-accent:hover { transform: translateY(-1px); opacity: 0.98; }
+
+/* variant for dark mode when we need a light-on-dark button */
+.dark .btn-accent { background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); color: var(--text); }
+
+/* form input focus */
+input[type="text"], textarea { outline: none; }
+input[type="text"]:focus {
+  box-shadow: 0 0 0 4px rgba(0,0,0,0.04);
+}
+
+/* small helpers */
+.muted { color: var(--muted); }
+
+.sidebar-scroll::-webkit-scrollbar{
+scrollbar-width: none;
+}
+
